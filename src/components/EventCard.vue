@@ -160,6 +160,10 @@ a.loc:hover { color: var(--ink); text-decoration: underline; }
 
 .cats { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
 
+/* Fenêtre de détail : les genres passent sous la date, avant le titre. */
+.full .date-tag { order: -2; }
+.full .cats { order: -1; margin-top: 0; padding-top: 0; }
+
 .tag {
   font-size: 11px;
   font-weight: 600;
