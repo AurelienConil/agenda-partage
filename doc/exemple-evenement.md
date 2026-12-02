@@ -10,8 +10,7 @@ bloc « Description » se copie-colle tel quel.
 | **Titre**       | `Nocturne audiovisuelle : Signal/Bruit`    | Titre de la carte                     |
 | **Début / Fin** | `18/10/2026 20:30` → `18/10/2026 23:00`    | Date et heure (ou « Toute la journée » si la case est cochée) |
 | **Lieu**        | `ARCAN` (ou `Le Ciel, 2 rue…`)             | Lien vers la fiche du lieu si elle existe |
-| **URL**         | `https://www.exemple.fr/signal-bruit`      | Bouton « En savoir plus »             |
-| **Description** | voir ci-dessous                            | Texte, genres, photos                 |
+| **Description** | voir ci-dessous                            | Texte, genres, photos, bouton « En savoir plus » (dernier lien) |
 
 ## La description (à copier-coller)
 
@@ -38,6 +37,8 @@ IMAGE=https://www.exemple.fr/images/salle.webp
 Plus d'informations sur [le site de l'artiste](https://www.exemple.fr/artiste).
 
 Tarifs : **8 €** plein tarif, *gratuit* pour les moins de 12 ans.
+
+https://www.exemple.fr/signal-bruit
 ```
 
 Résultat :
@@ -68,11 +69,12 @@ IMAGE=https://site-du-lieu.fr/photo.jpg
 
 ## Lien « En savoir plus »
 
-Champ **URL** de l'événement (pas la description). Seuls `http://` et
-`https://` sont acceptés.
+Dans la description, le **dernier** lien posé **seul sur sa ligne** devient
+le bouton « En savoir plus » (et est retiré du texte). Seuls `http://` et
+`https://` sont acceptés. Le champ **URL** de Nextcloud n'est plus utilisé.
 
-À défaut, une ligne de la description contenant uniquement une adresse
-`https://…` est utilisée comme lien (et retirée du texte).
+Les autres liens du texte (`[texte](https://…)` ou adresse collée) restent de
+simples liens cliquables.
 
 ## Genres (hashtags)
 

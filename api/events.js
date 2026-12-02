@@ -100,9 +100,9 @@ function extractImages(text) {
   return { images, description: withImages };
 }
 
-// Lien « En savoir plus » de repli : si le champ URL est vide, la dernière
-// ligne de la description qui ne contient qu'une adresse http(s) devient le
-// lien (et est retirée du texte).
+// Lien « En savoir plus » : la dernière ligne de la description qui ne
+// contient qu'une adresse http(s) devient le bouton (et est retirée du texte).
+// Les autres liens du texte restent de simples liens cliquables.
 function extractLinkLine(text) {
   const lines = text.split("\n");
   for (let i = lines.length - 1; i >= 0; i--) {
@@ -121,8 +121,7 @@ function normalizeEvent(vevent) {
 
   const { tags: categories, cleaned } = extractHashtags(event.description || "");
   const { images, description: withImages } = extractImages(cleaned);
-  const propUrl = getProp(vevent, "url");
-  const link = propUrl ? { url: null, description: withImages } : extractLinkLine(withImages);
+  const link = extractLinkLine(withImages);
   const description = link.description;
 
   // Vignette de la carte : la première image de la description, sinon la
@@ -144,7 +143,7 @@ function normalizeEvent(vevent) {
     categories,
     image,
     images, // images insérées dans la description, dans l'ordre
-    url: propUrl || link.url,
+    url: link.url,
     start: start ? start.toISOString() : null,
     end: end ? end.toISOString() : null,
     allDay,

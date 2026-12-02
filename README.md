@@ -73,9 +73,10 @@ Dans chaque événement Nextcloud :
   « Le Ciel », « le-ciel » désignent le même lieu), et une adresse après une
   virgule est ignorée (« Le Ciel, 2 rue… »). Le lieu devient alors un lien
   vers sa fiche ; sinon il reste en texte simple.
-- **Lien "en savoir plus"** → champ **URL** de l'événement (propriété
-  standard `URL`). Affiché comme lien cliquable sur la carte s'il est en
-  `http://` ou `https://`.
+- **Lien "en savoir plus"** → le **dernier** lien de la description posé
+  seul sur sa ligne (`http://` ou `https://`). Il devient le bouton de la
+  carte et est retiré du texte. Les autres liens du texte restent de simples
+  liens cliquables. Le champ **URL** de Nextcloud n'est plus utilisé.
 - **Publication** → tout événement est **privé / brouillon par défaut** :
   il reste dans ton calendrier Nextcloud mais n'est **pas renvoyé par l'API**
   ni affiché sur le site. Ajoute le hashtag **`#Public`** (ou `#public`) dans
