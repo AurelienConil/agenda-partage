@@ -16,7 +16,7 @@ bloc « Description » se copie-colle tel quel.
 ## La description (à copier-coller)
 
 ```
-#Concert #Installation #ArtsNumériques
+#Public #Concert #Performance
 
 IMAGE=https://www.exemple.fr/images/affiche-signal-bruit.jpg
 
@@ -41,8 +41,9 @@ Tarifs : **8 €** plein tarif, *gratuit* pour les moins de 12 ans.
 ```
 
 Résultat :
-- les hashtags `#Concert #Installation #ArtsNumériques` servent de **genres**
-  (tri et filtres) ; ils ne sont pas affichés dans le texte ;
+- `#Public` **publie** l'événement (sans lui, il reste privé) ;
+- `#Concert #Performance` servent de **genres** (tri et filtres) ; les
+  hashtags ne sont pas affichés dans le texte ;
 - la **première** image devient la vignette de la carte ;
 - chaque image s'affiche **à sa place** dans la fenêtre de détail, en pleine
   largeur.
@@ -75,19 +76,20 @@ Champ **URL** de l'événement (pas la description). Seuls `http://` et
 
 ## Genres (hashtags)
 
-Dans la description, n'importe où : `#Théâtre #Concert #Performance`.
+Dans la description, n'importe où. Liste des genres :
+
+`#Théatre #Concert #Performance #Expo #Festival #Conference #Atelier #Multiprise`
 
 - Un hashtag = un genre. Plusieurs possibles.
-- Pas d'espace dans un hashtag : `#ArtsNumériques`, `#Nouveaux-médias`.
 - Les hashtags sont retirés de l'affichage.
-- Écrivez-les toujours de la même façon (`#Concert`, pas `#concert` et
-  `#Concerts`) pour ne pas créer des genres en double.
+- Écrivez-les exactement comme dans la liste (`#Concert`, pas `#Concerts`)
+  pour ne pas créer des genres en double.
 
-## Brouillon / privé
+## Publier : `#Public`
 
-Ajouter `#Brouillon` ou `#Privé` (ou `#Draft`, `#Private`) dans la
-description : l'événement n'est **jamais** affiché sur le site. Retirer le
-hashtag pour publier.
+Un événement est **privé / brouillon par défaut** : il n'apparaît pas sur le
+site. Pour le publier, ajouter `#Public` (ou `#public`) dans la description.
+Ce hashtag n'est pas affiché. Retirer `#Public` pour le remettre hors ligne.
 
 ## Lieu
 

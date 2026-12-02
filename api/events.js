@@ -60,17 +60,10 @@ function getProp(vevent, name) {
   return p ? p.getFirstValue() : null;
 }
 
-// Catégories qui masquent un événement du site public (brouillon / privé).
-// Insensible à la casse et aux accents.
-const HIDDEN_CATEGORIES = new Set(["brouillon", "draft", "prive", "private"]);
-
-function stripAccents(s) {
-  return s.normalize("NFD").replace(/[̀-ͯ]/g, "");
-}
-
-function isHidden(categories) {
-  return categories.some((c) => HIDDEN_CATEGORIES.has(stripAccents(c.trim().toLowerCase())));
-}
+// Tout événement est privé / brouillon par défaut : il n'est publié que s'il
+// porte le hashtag #Public (insensible à la casse). Ce hashtag n'est pas un genre.
+const isPublicTag = (c) => c.trim().toLowerCase() === "public";
+const isPublic = (categories) => categories.some(isPublicTag);
 
 // Genre / brouillon / privé se pilotent via des hashtags dans la description
 // (ex. "#Théâtre #Brouillon"), plutôt que la propriété CALDAV CATEGORIES :
@@ -209,7 +202,10 @@ async function fetchEvents() {
       const vevents = comp.getAllSubcomponents("vevent");
       for (const ve of vevents) {
         const normalized = normalizeEvent(ve);
-        if (!isHidden(normalized.categories)) events.push(normalized);
+        if (isPublic(normalized.categories)) {
+          normalized.categories = normalized.categories.filter((c) => !isPublicTag(c));
+          events.push(normalized);
+        }
       }
     } catch (e) {
       // Un bloc malformé ne doit pas faire échouer tout l'agenda.

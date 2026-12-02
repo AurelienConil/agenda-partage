@@ -76,12 +76,12 @@ Dans chaque événement Nextcloud :
 - **Lien "en savoir plus"** → champ **URL** de l'événement (propriété
   standard `URL`). Affiché comme lien cliquable sur la carte s'il est en
   `http://` ou `https://`.
-- **Brouillon / privé** → ajoute le hashtag **`#Brouillon`** ou **`#Privé`**
-  dans la description (`#Draft` / `#Private` marchent aussi, insensible à la
-  casse et aux accents) : l'événement reste dans ton calendrier Nextcloud
-  mais n'est **jamais renvoyé par l'API** ni affiché sur le site. Pratique
-  pour préparer un événement à l'avance ou en garder un hors ligne. Retire le
-  hashtag quand il est prêt à publier.
+- **Publication** → tout événement est **privé / brouillon par défaut** :
+  il reste dans ton calendrier Nextcloud mais n'est **pas renvoyé par l'API**
+  ni affiché sur le site. Ajoute le hashtag **`#Public`** (ou `#public`) dans
+  la description pour le publier. Ce hashtag n'est pas affiché.
+- **Genres** → hashtags de la liste : `#Théatre #Concert #Performance #Expo
+  #Festival #Conference #Atelier #Multiprise`.
 
 ---
 
@@ -216,8 +216,6 @@ Navigateur ──GET /api/events──▶  Fonction Vercel
 
 ## TODO
 
-Privé par défaut.
-#public pour mettre en ligne
 Tous les liens cliquable.
 Lien spécial pour afficher les éléments privés.
 
