@@ -107,12 +107,30 @@ function extractImages(text) {
   return { images, description: withImages };
 }
 
+// Lien « En savoir plus » de repli : si le champ URL est vide, la dernière
+// ligne de la description qui ne contient qu'une adresse http(s) devient le
+// lien (et est retirée du texte).
+function extractLinkLine(text) {
+  const lines = text.split("\n");
+  for (let i = lines.length - 1; i >= 0; i--) {
+    if (/^\s*https?:\/\/\S+\s*$/i.test(lines[i])) {
+      const url = lines[i].trim();
+      lines.splice(i, 1);
+      return { url, description: lines.join("\n").replace(/\s+$/, "") };
+    }
+  }
+  return { url: null, description: text };
+}
+
 // Transforme un VEVENT ical.js en objet JSON propre pour le front.
 function normalizeEvent(vevent) {
   const event = new ICAL.Event(vevent);
 
   const { tags: categories, cleaned } = extractHashtags(event.description || "");
-  const { images, description } = extractImages(cleaned);
+  const { images, description: withImages } = extractImages(cleaned);
+  const propUrl = getProp(vevent, "url");
+  const link = propUrl ? { url: null, description: withImages } : extractLinkLine(withImages);
+  const description = link.description;
 
   // Vignette de la carte : la première image de la description, sinon la
   // propriété standard IMAGE (RFC 7986) si un client l'a renseignée.
@@ -133,7 +151,7 @@ function normalizeEvent(vevent) {
     categories,
     image,
     images, // images insérées dans la description, dans l'ordre
-    url: getProp(vevent, "url") || null,
+    url: propUrl || link.url,
     start: start ? start.toISOString() : null,
     end: end ? end.toISOString() : null,
     allDay,

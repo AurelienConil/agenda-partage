@@ -70,6 +70,9 @@ IMAGE=https://site-du-lieu.fr/photo.jpg
 Champ **URL** de l'événement (pas la description). Seuls `http://` et
 `https://` sont acceptés.
 
+À défaut, une ligne de la description contenant uniquement une adresse
+`https://…` est utilisée comme lien (et retirée du texte).
+
 ## Genres (hashtags)
 
 Dans la description, n'importe où : `#Théâtre #Concert #Performance`.

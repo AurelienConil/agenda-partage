@@ -4,10 +4,19 @@
   "description": "ALT GR : agenda partagé des structures culturelles grenobloises (arts numériques, hybrides, expérimentaux, nouveaux médias), alimenté par Nextcloud via une API Vercel.",
   "type": "module",
   "scripts": {
-    "dev": "vercel dev",
-    "local": "node scripts/serve.js"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "vercel": "vercel dev"
   },
   "dependencies": {
-    "ical.js": "^2.2.1"
+    "dompurify": "^3.4.17",
+    "ical.js": "^2.2.1",
+    "marked": "^18.1.1",
+    "vue": "^3.5.43"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^6.0.10",
+    "vite": "^8.3.4"
   }
 }

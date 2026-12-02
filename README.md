@@ -214,6 +214,15 @@ Navigateur ──GET /api/events──▶  Fonction Vercel
 
 ## Feuille de route
 
+## TODO
+
+Privé par défaut.
+#public pour mettre en ligne
+Tous les liens cliquable.
+Lien spécial pour afficher les éléments privés.
+
+
+
 ### Fait
 
 - Renommage du projet en **ALT GR**.
